@@ -16,6 +16,26 @@ import { cambiarEstadoAccion } from './acciones';
 export const metadata: Metadata = { title: 'Agenda · Micaela Massa Odontología' };
 
 /** Botones que se ofrecen en cada turno, en el orden en que suele avanzar el día. */
+/** Los que ocupan la agenda: los mismos que cuenta el resumen del día como "turnos". */
+const ACTIVOS: EstadoTurno[] = ['reservado', 'confirmado', 'en_sala', 'atendido'];
+const SIN_EFECTO: { estado: EstadoTurno; singular: string; plural: string }[] = [
+  { estado: 'ausente', singular: 'ausente', plural: 'ausentes' },
+  { estado: 'cancelado', singular: 'cancelado', plural: 'cancelados' },
+  { estado: 'reprogramado', singular: 'reprogramado', plural: 'reprogramados' },
+];
+
+/** "4 turnos · 1 reprogramado": igual que el resumen de arriba, y aparte lo que ya no ocupa lugar. */
+function cantidadDeTurnos(turnos: { estado: EstadoTurno }[]): string {
+  if (turnos.length === 0) return 'Sin turnos';
+  const activos = turnos.filter((t) => ACTIVOS.includes(t.estado)).length;
+  const partes = [`${activos} ${activos === 1 ? 'turno' : 'turnos'}`];
+  for (const { estado, singular, plural } of SIN_EFECTO) {
+    const n = turnos.filter((t) => t.estado === estado).length;
+    if (n > 0) partes.push(`${n} ${n === 1 ? singular : plural}`);
+  }
+  return partes.join(' · ');
+}
+
 const ACCIONES: { estado: EstadoTurno; texto: string }[] = [
   { estado: 'confirmado', texto: 'Confirmó' },
   { estado: 'en_sala', texto: 'Llegó' },
@@ -120,7 +140,7 @@ export default async function PaginaAgenda({ searchParams }: Props) {
       )}
 
       <p className="resumen-dia">
-        <strong>{cantidad(['reservado', 'confirmado', 'en_sala', 'atendido'], 'turno', 'turnos')}</strong>
+        <strong>{cantidad(ACTIVOS, 'turno', 'turnos')}</strong>
         <span>{cantidad(['confirmado'], 'confirmado', 'confirmados')}</span>
         <span>{contar(['en_sala'])} en sala</span>
         <span>{cantidad(['atendido'], 'atendido', 'atendidos')}</span>
@@ -132,7 +152,7 @@ export default async function PaginaAgenda({ searchParams }: Props) {
           <h2 id={`prof-${profesional.id}`}>
             {profesional.nombre} {profesional.apellido}
             <span className="suave" style={{ fontWeight: 400, fontSize: '0.88rem' }}>
-              {profesional.turnos.length === 0 ? 'Sin turnos' : `${profesional.turnos.length} turnos`}
+              {cantidadDeTurnos(profesional.turnos)}
             </span>
           </h2>
           {profesional.turnos.map((turno) => (

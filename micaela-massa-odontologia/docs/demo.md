@@ -22,6 +22,12 @@ Esta guía explica cómo publicar una **versión de prueba** del sistema en inte
 
 La cuenta de Vercel se crea con la de GitHub, y Neon se agrega desde adentro de Vercel: no hay que crear nada por separado.
 
+## Antes de empezar: el sistema tiene que estar en `main`
+
+Vercel publica la rama principal del repositorio (`main`). Mientras el sistema esté solo en la rama de trabajo (el pull request #1, todavía sin unir), `main` no tiene la carpeta `micaela-massa-odontologia` y Vercel no tiene nada para publicar.
+
+Antes del paso 2, uní el pull request a `main`: en GitHub abrí el pull request, tocá **Ready for review** (si dice *Draft*) y después **Merge pull request** → **Confirm merge**. Para mostrar después una versión de otra rama, ver [Qué rama se publica y cómo actualizar](#qué-rama-se-publica-y-cómo-actualizar).
+
 ## Paso 1: crear la cuenta de Vercel
 
 1. Entrá a [vercel.com/signup](https://vercel.com/signup).
@@ -64,7 +70,7 @@ La cuenta de Vercel se crea con la de GitHub, y Neon se agrega desde adentro de 
 1. Andá a la pestaña **Deployments**.
 2. En la publicación de arriba de todo, tocá los tres puntos (**⋯**) → **Redeploy** → **Redeploy**.
 3. Cuando termine, tocá **Visit** (o la dirección que aparece en **Domains**).
-4. El navegador te pide la contraseña: escribí la de `DEMO_CLAVE`. Si también pide usuario, probá con cualquiera (*a verificar cuando se una la parte de la contraseña compartida*).
+4. El navegador pide usuario y contraseña. En **usuario** poné cualquier cosa (por ejemplo, `demo`): no se mira. En **contraseña**, la de `DEMO_CLAVE`.
 
 La primera vez tarda unos segundos más: el sistema arma la base y carga los datos de prueba solo.
 
@@ -73,6 +79,22 @@ La primera vez tarda unos segundos más: el sistema arma la base y carga los dat
 - La agenda abre en el día de hoy, con turnos.
 - Con el selector de arriba a la derecha cambiás de usuario: la secretaria no ve la historia clínica; la odontóloga sí.
 - Podés dar turnos, cargar pacientes inventados, sacar fotos con la tablet o el celular y agregar notas.
+
+### Un día de agenda, paso a paso
+
+Como **Sofía Gómez · Secretaria**:
+
+1. **Mirar el día.** Arriba está el resumen (turnos, confirmados, en sala, atendidos, ausentes) y abajo un recuadro por profesional. En cada turno: foto, edad, DNI, alertas en rojo (por ejemplo, "Toma anticoagulantes") y el aviso amarillo cuando hay otro paciente con el mismo nombre.
+2. **Filtrar y moverse.** En **Profesional** elegí una y tocá **Ver**. Con las flechas pasás al día anterior o siguiente sin perder el filtro; **Hoy** vuelve al día actual.
+3. **Seguir un turno de punta a punta.** Tocá **Confirmó**, después **Llegó** y después **Atendido**. Al quedar atendido aparece **¿Cuándo debería volver?**: si importa que vuelva, marcá **Es importante que vuelva** *antes* de elegir el plazo (por ejemplo, **6 meses**).
+4. **Ausente y reprogramar.** En otro turno tocá **Ausente** y después **Reprogramar**: elegí fecha y hora (van de a 15 minutos) y **Reprogramar turno**. El turno viejo queda tachado como "Reprogramado" y el nuevo aparece en el día elegido.
+5. **Dar un turno.** **Nuevo turno** → buscá al paciente por apellido o DNI (probá `perez`: hay dos Juan Pérez y lo avisa) → profesional, sillón, fecha, hora y motivo. Si choca con otro turno de la profesional o del sillón, lo avisa y no pierde lo cargado.
+6. **Recordar por WhatsApp.** En los turnos reservados o confirmados, el botón arma el mensaje con el nombre, el día y la hora. Diego Sosa no aceptó mensajes, así que no aparece el botón.
+7. **Pendientes.** En **Pendientes** aparecen los pacientes a los que hay que escribir: por ejemplo, los que faltaron y no tienen turno nuevo, o los que se fueron sin turno y ya les toca volver. Si un turno queda como **Ausente** y no se lo reprograma, el paciente aparece ahí al día siguiente; si se lo reprograma, no aparece.
+
+Después, como **Micaela Massa · Profesional y Administración** (ideal en la tablet): filtrá la agenda por **Micaela Massa** y en cada turno tocá **Historia clínica**.
+
+Cuando quieras empezar de nuevo, **Reiniciar datos de prueba** (en la franja amarilla).
 
 ## Qué rama se publica y cómo actualizar
 
@@ -181,4 +203,4 @@ Consultadas en noviembre de 2026. Lo marcado *a verificar* no se pudo confirmar 
 - Neon, pooler en modo transacción (sin bloqueos de sesión; usar la conexión directa para migrar): [neon.com/docs/connect/connection-pooling](https://neon.com/docs/connect/connection-pooling)
 - PgBouncer, funciones por modo de pool: [pgbouncer.org/features](https://www.pgbouncer.org/features)
 
-*A verificar:* los nombres exactos de botones y menús de Vercel y Neon (cambian seguido), si el navegador pide también un usuario además de la contraseña de `DEMO_CLAVE`, y la cifra de almacenamiento del plan Free de Neon. Las páginas de Vercel y Neon no se pudieron abrir directamente desde el entorno donde se escribió esta guía: los datos salen de los resúmenes de búsqueda de esas páginas.
+*A verificar:* los nombres exactos de botones y menús de Vercel y Neon (cambian seguido) y la cifra de almacenamiento del plan Free de Neon. Las páginas de Vercel y Neon no se pudieron abrir directamente desde el entorno donde se escribió esta guía: los datos salen de los resúmenes de búsqueda de esas páginas.
